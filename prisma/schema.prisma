@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Rfq {
+  id               String      @id @default(cuid())
+  slug             String      @unique // used in public vendor URL
+  title            String
+  companyName      String
+  deliveryLocation String?
+  deadline         DateTime?
+  notes            String?
+  status           RfqStatus   @default(OPEN)
+  awardedBidId     String?
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+
+  items            RfqItem[]
+  bids             VendorBid[]
+}
+
+enum RfqStatus {
+  OPEN
+  CLOSED
+  AWARDED
+}
+
+model RfqItem {
+  id       String  @id @default(cuid())
+  rfqId    String
+  rfq      Rfq     @relation(fields: [rfqId], references: [id], onDelete: Cascade)
+  name     String
+  specs    String?
+  quantity Int
+  unit     String? // e.g. "unit", "box of 10"
+}
+
+model VendorBid {
+  id             String   @id @default(cuid())
+  rfqId          String
+  rfq            Rfq      @relation(fields: [rfqId], references: [id], onDelete: Cascade)
+  vendorName     String
+  vendorEmail    String
+  leadTimeDays   Int
+  notes          String?
+  totalPrice     Decimal
+  itemPricesJson Json     // { [rfqItemId]: unitPrice }
+  submittedAt    DateTime @default(now())
+}
