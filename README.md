@@ -10,11 +10,12 @@ Qotgrid is a vendor Request for Quote (RFQ) and bid comparison portal that pairs
 
 ## Connect Qotgrid to Claude (3 Steps)
 
-1. Open Claude (web or desktop) and go to **Settings → Connectors** (or **Customize → Connectors**), then click **Add custom connector**.
-2. Enter `Qotgrid` as the name and paste the Streamable HTTP MCP URL:
+1. Open Claude (web or desktop) and go to **Plugins** → **Add v**, then click **Add custom connector**.
+2. Paste the Streamable HTTP MCP URL:
    ```
    https://qotgrid.vercel.app/api/mcp
    ```
+   as the Server URL and enter `Qotgrid` as the Name.
 3. Click **Add** (no OAuth or login credentials required) and enable the **Qotgrid** connector in your chat.
 
 ## Example Prompts for Reviewers
